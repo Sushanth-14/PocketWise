@@ -1,0 +1,39 @@
+/* PocketWise styles. The class names match the ones used in app.py. */
+
+/* Page and sidebar */
+.stApp { background: #F4F7FC; }
+[data-testid="stSidebar"] { background: #FFFFFF; border-right: 1px solid #E1E8F5; }
+
+/* Sidebar brand and version */
+.pw-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; color: #142748; }
+.pw-brand strong { display: block; font-size: 1.15rem; }
+.pw-brand small { display: block; color: #52637C; }
+.pw-logo {
+  display: grid; place-items: center; width: 42px; height: 42px;
+  border-radius: 12px; background: #284F9B; color: #FFFFFF; font-weight: 700;
+}
+.pw-version { margin-top: 24px; color: #7A889E; font-size: 0.8rem; }
+
+/* Date above the greeting */
+.pw-date { margin: 0; color: #52637C; font-size: 0.9rem; }
+
+/* Summary cards */
+.st-key-pw_overview [data-testid="stMetric"] {
+  background: #FFFFFF; border: 1px solid #E1E8F5; border-radius: 14px; padding: 18px 20px;
+}
+
+/* White panels */
+.st-key-pw_cashflow, .st-key-pw_breakdown, .st-key-pw_trend,
+.st-key-pw_add, .st-key-pw_history,
+[class*="st-key-pw_insights_"] {
+  background: #FFFFFF; border-radius: 14px;
+}
+
+/* Category list under the donut chart */
+.pw-category {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 0; border-top: 1px solid #EDF1F9; color: #142748;
+}
+.pw-swatch { width: 12px; height: 12px; border-radius: 4px; flex: none; }
+.pw-category > span:nth-child(2) { flex: 1; }
+.pw-category small { display: block; color: #52637C; }
