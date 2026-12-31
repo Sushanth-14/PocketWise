@@ -1,73 +1,78 @@
 # PocketWise
 
-PocketWise is a lightweight personal finance tracker built with Python. Record income and expenses, see where your money goes, and keep your records in a local SQLite database.
+A simple personal finance tracker. Note down what you earn and what you spend, and see where your money is going.
 
-## Features
+It's built with Python and Streamlit, works in rupees (₹), and keeps your records in a small SQLite file on your own computer. There's no account to create and no API key to set up.
 
-- **Dashboard** — income, expenses, and balance for all time or a selected month, plus a six-month spending trend, monthly comparison, and category breakdown.
-- **Transactions** — add, edit, and delete records with a type, amount, date, category, and optional description.
-- **Categories** — Food, Education, Transportation, Shopping, Entertainment, Healthcare, and Other.
-- **Analytics** — monthly income and expense comparison, a spending breakdown by category, and insights from recorded expenses.
-- **Data** — automatic local persistence and CSV export from the Transactions page.
+## What you can do
 
-## Technologies
+**Dashboard**
 
-| Tool | Role |
-| --- | --- |
-| Python | Application logic and validation |
-| Streamlit | Dashboard, navigation, and transaction forms |
-| SQLite | Local transaction storage |
-| Pandas | Monthly summaries, category totals, and CSV export |
-| Plotly | Interactive bar and donut charts |
+- See your income, expenses and balance, for all time or for one month
+- Compare income and expenses over six months
+- Watch how your spending has moved over the same six months
+- See which categories take the biggest share
 
-## Installation and usage
+**Transactions**
 
-Install Python 3.11 or later. Run these commands from the PocketWise folder.
+- Add, edit and delete entries, each with a type, amount, date, category and optional note
+- Download your whole history as a CSV file
 
-### Windows PowerShell
+**Analytics**
+
+- Compare income and expenses month by month
+- Break your spending down by category
+- Check your top category, your largest expense and how many expenses you've recorded
+
+The categories are Food, Education, Transportation, Shopping, Entertainment, Healthcare and Other.
+
+## Running it
+
+You'll need Python 3.11 or newer.
+
+```bash
+git clone https://github.com/Sushanth-14/PocketWise.git
+cd PocketWise
+```
+
+**Windows (PowerShell)**
 
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run app.py
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address localhost
 ```
 
-If your Python installation uses `python` instead of `py`, use it for the first command.
-
-### macOS and Linux
+**macOS and Linux**
 
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m streamlit run app.py
+.venv/bin/python -m streamlit run app.py --server.address localhost
 ```
 
-Streamlit prints the local address, usually `http://localhost:8501`. Open it and choose **Transactions** to add your first record. Enter amounts in Indian rupees (₹), using a period as the decimal separator. CSV exports use an Amount (INR) column with numeric values. Existing records retain their amounts and are displayed as INR, with no exchange-rate conversion. Deletion requires the confirmation checkbox.
+Open the address Streamlit prints, usually `http://localhost:8501`. Head to **Transactions** to add your first entry.
 
-The app creates `pocketwise.sqlite3` beside the source files on first run. Keep the file to preserve your records across restarts. You can set `POCKETWISE_DB_PATH` to use a separate database for demonstrations or testing.
+## Good to know
 
-## Screenshots
+- **Amounts** go in like `1250.50`, without commas. You can use up to two decimal places.
+- **Deleting** an entry needs the confirmation box ticked, so you won't lose one by accident.
+- **Your data** lives in `pocketwise.sqlite3`, next to the code. It's created the first time you run the app. Back it up if it matters to you.
+- **A second database** is handy for demos. Set `POCKETWISE_DB_PATH` to a different file before starting the app.
+- **There's no password.** Anyone who can open the app can see and change the records. The `--server.address localhost` part of the run command keeps it to your own computer.
+- **Usage statistics:** Streamlit collects some by default. Add `--browser.gatherUsageStats false` to the run command to turn that off.
 
-| View | Placeholder |
-| --- | --- |
-| Dashboard | Add a screenshot showing the summary cards and month selector. |
-| Transactions | Add a screenshot showing the form and history using fictional records. |
-| Analytics | Add a screenshot showing the monthly comparison and category breakdown. |
+## How it's put together
 
-## Project structure
+| File | What's inside |
+|---|---|
+| `app.py` | The three pages, the calculations and the charts |
+| `database.py` | The database table, input checks, and adding, editing and deleting |
+| `requirements.txt` | The Python packages you need |
 
-```text
-PocketWise/
-├── app.py                 Streamlit pages, calculations, and charts
-├── database.py            SQLite schema, validation, and transaction operations
-├── requirements.txt      Python dependencies
+Money is stored as a whole number of paise rather than as a decimal, so totals don't drift because of rounding. Pandas does the adding up and Plotly draws the charts.
 
-└── README.md             Setup, usage, and project overview
-```
+## Ideas for later
 
-The database stores amounts as integer cents. Pandas aggregates those integers, and the app formats the results as currency for display. Each successful edit triggers a Streamlit rerun, which reads the latest records from SQLite.
-
-## Future improvements
-
-- Add optional monthly category budgets.
-- Add date and category filters to transaction history.
+- Monthly budgets for each category
+- Date and category filters for the transaction history
